@@ -1,4 +1,26 @@
+const coffee = '#49352D'
+const cream = '#FFF9F2'
+const linen = '#F0E2D2'
+const caramel = '#D9BBA0'
+const terracotta = '#B96D50'
+const green = '#347A4C'
+
 export const theme = {
-  brand: { primary: '#2d2d2d', primaryDark: '#1f1f1f', primaryLight: '#4a4a4a' },
-  cta: { color: '#2d2d2d', dark: '#1f1f1f', light: '#4a4a4a' },
+  '--background-white': cream,
+  '--background-section': linen,
+  '--background-card': caramel,
+  '--background-dark': coffee,
+  '--background-image-placeholder': linen,
+  '--placeholder-text': coffee,
+  '--border-soft': caramel,
+  '--border-placeholder': terracotta,
+  '--text-title': coffee,
+  '--text-body': coffee,
+  '--text-on-dark': '#FFFFFF',
+  '--brand-primary': coffee,
+  '--brand-primary-light': terracotta,
+  '--cta-color': green,
+  '--cta-dark': 'color-mix(in srgb, var(--cta-color) 85%, var(--background-dark))',
+  '--cta-light': green,
+  '--price-old': '#B91C1C',
 }
