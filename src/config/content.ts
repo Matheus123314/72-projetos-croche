@@ -59,7 +59,7 @@ export const pageContent = {
     simple: {
       title: 'Projetos Simples',
       items: projects,
-      previousPrice: 'R$ 97,00', priceLabel: 'Hoje por apenas', installmentCount: 4, installmentValue: 'R$ 4,89', cashValue: 'R$ 19,90', ctaLabel: 'PROJETOS SIMPLES',
+      previousPrice: 'R$ 97,00', priceLabel: 'Hoje por apenas', installmentCount: 4, installmentValue: 'R$ 5,88', cashValue: 'R$ 20,89', ctaLabel: 'PROJETOS SIMPLES',
     },
     complete: {
       badge: 'MAIS VENDIDO', title: 'Projetos Completos',
@@ -67,13 +67,13 @@ export const pageContent = {
         ...projects,
         ...bonuses.map(item => ({ label: `${item.eyebrow} — ${item.title}`, value: item.value })),
       ],
-      previousPrice: 'R$ 194,00', priceLabel: 'Hoje por apenas', installmentCount: 6, installmentValue: 'R$ 5,89', cashValue: 'R$ 29,90', ctaLabel: 'PROJETOS COMPLETOS',
+      previousPrice: 'R$ 194,00', priceLabel: 'Hoje por apenas', installmentCount: 4, installmentValue: 'R$ 8,70', cashValue: 'R$ 30,89', ctaLabel: 'PROJETOS COMPLETOS',
     },
     popup: {
       eyebrow: 'ESPERA!',
       message: 'JÁ QUE VOCÊ ESCOLHEU A OFERTA SIMPLES...',
-      title: 'Que tal levar TODOS os 72 Projetos de Crochê + os 3 Bônus Exclusivos pagando ainda menos?',
-      previousPrice: 'R$ 194,00', priceLabel: 'Agora por apenas', cashValue: 'R$ 14,90', paymentLabel: 'Pagamento único.',
+      title: 'Que tal levar TODOS os 72 Projetos de Crochê + os 3 Bônus Exclusivos com desconto na Oferta Completa?',
+      previousPrice: 'R$ 30,89', priceLabel: 'Agora por apenas', installmentCount: 4, installmentValue: 'R$ 6,72', cashValue: 'R$ 23,89',
       ctaLabel: 'QUERO APROVEITAR O DESCONTO', secondaryLabel: 'Não, prefiro continuar com a Oferta Simples.',
     },
   },

@@ -44,13 +44,8 @@ type PriceData = (typeof pageContent.offers)['simple' | 'complete' | 'popup']
 function Price({ data }: { data: PriceData }) {
   return <div className="price" aria-label="Preço da oferta">
     <span className="price-before"><s>De {data.previousPrice}</s> {data.priceLabel}</span>
-    {'paymentLabel' in data ? <>
-      <strong>{data.cashValue}</strong>
-      <span>{data.paymentLabel}</span>
-    </> : <>
-      <strong>{data.installmentCount}x de {data.installmentValue}</strong>
-      <span>ou <b>{data.cashValue}</b> à vista no PIX</span>
-    </>}
+    <strong>{data.installmentCount}x de {data.installmentValue}</strong>
+    <span>ou <b>{data.cashValue}</b> à vista no PIX</span>
   </div>
 }
 
