@@ -52,39 +52,78 @@ function Price({ data }: { data: PriceData }) {
 function Carousel() {
   const ref = useRef<HTMLDivElement>(null)
   const items = [...pageContent.results.items, ...pageContent.results.items, ...pageContent.results.items]
-  const segmentWidth = () => (ref.current?.scrollWidth ?? 0) / 3
-
   useEffect(() => {
-    const element = ref.current
-    if (!element) return
-    const initialize = () => element.scrollTo({ left: segmentWidth() })
-    initialize()
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let frame = 0
-    let previousTime = performance.now()
-    const animate = (time: number) => {
-      const segment = segmentWidth()
-      if (segment) {
-        element.scrollLeft += ((time - previousTime) / 1000) * 75
-        if (element.scrollLeft >= segment * 2) element.scrollLeft -= segment
+    const viewport = ref.current
+    const track = viewport?.firstElementChild
+    if (!viewport || !track) return
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let animation: Animation | undefined
+    let duration = 0
+    let pointer: number | null = null
+    let lastX = 0
+
+    const initialize = () => {
+      const progress = animation?.effect?.getComputedTiming().progress ?? 0
+      animation?.cancel()
+      animation = undefined
+      pointer = null
+      // Measure matching cards, including the gap at the loop boundary.
+      const cards = track.children
+      const width = cards[pageContent.results.items.length].getBoundingClientRect().left
+        - cards[0].getBoundingClientRect().left
+      if (!width) return
+      if (motion.matches) {
+        viewport.scrollLeft = width
+        return
       }
-      previousTime = time
-      frame = window.requestAnimationFrame(animate)
+      viewport.scrollLeft = 0
+      duration = width * 1000 / 75
+      animation = track.animate([
+        { transform: `translate3d(${-width}px,0,0)` },
+        { transform: `translate3d(${-2 * width}px,0,0)` },
+      ], { duration, iterations: Infinity, easing: 'linear' })
+      animation.currentTime = progress * duration
+    }
+    const start = (event: PointerEvent) => {
+      if (!animation || !event.isPrimary || event.button !== 0) return
+      pointer = event.pointerId
+      lastX = event.clientX
+      viewport.setPointerCapture(pointer)
+      animation.pause()
+    }
+    const drag = (event: PointerEvent) => {
+      if (!animation || event.pointerId !== pointer) return
+      const time = Number(animation.currentTime) + (lastX - event.clientX) * 1000 / 75
+      animation.currentTime = ((time % duration) + duration) % duration
+      lastX = event.clientX
+    }
+    const end = (event: PointerEvent) => {
+      if (event.pointerId !== pointer) return
+      pointer = null
+      animation?.play()
     }
     const observer = new ResizeObserver(initialize)
-    observer.observe(element)
-    if (!reduceMotion) frame = window.requestAnimationFrame(animate)
-    window.addEventListener('resize', initialize)
+    observer.observe(track)
+    motion.addEventListener('change', initialize)
+    viewport.addEventListener('pointerdown', start)
+    viewport.addEventListener('pointermove', drag)
+    viewport.addEventListener('lostpointercapture', end)
     return () => {
-      if (frame) window.cancelAnimationFrame(frame)
+      animation?.cancel()
       observer.disconnect()
-      window.removeEventListener('resize', initialize)
+      motion.removeEventListener('change', initialize)
+      viewport.removeEventListener('pointerdown', start)
+      viewport.removeEventListener('pointermove', drag)
+      viewport.removeEventListener('lostpointercapture', end)
     }
   }, [])
 
   return <div className="carousel-wrap">
     <div className="carousel" ref={ref} aria-label="Galeria de resultados">
-      {items.map((item, index) => <article className="result-card" aria-hidden={index < pageContent.results.items.length || index >= pageContent.results.items.length * 2} key={index}>{placeholder(item)}</article>)}
+      <div className="carousel-track">
+        {items.map((item, index) => <article className="result-card" aria-hidden={index < pageContent.results.items.length || index >= pageContent.results.items.length * 2} key={index}>{placeholder(item)}</article>)}
+      </div>
     </div>
   </div>
 }
