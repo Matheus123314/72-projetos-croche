@@ -16,10 +16,7 @@ function Button({ children, onClick, href, kind = 'primary' }: { children: React
 }
 
 function UrgencyBar() {
-  const formatDate = () => new Intl.DateTimeFormat('pt-BR', {
-    day: 'numeric', month: 'long', year: 'numeric',
-  }).format(new Date())
-  const [localDate, setLocalDate] = useState(formatDate)
+  const [localDate, setLocalDate] = useState(() => new Date())
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>
@@ -27,7 +24,7 @@ function UrgencyBar() {
       const now = new Date()
       const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
       timer = setTimeout(() => {
-        setLocalDate(formatDate())
+        setLocalDate(new Date())
         scheduleNextDay()
       }, nextDay.getTime() - now.getTime() + 100)
     }
@@ -36,7 +33,11 @@ function UrgencyBar() {
   }, [])
 
   if (!pageContent.urgencyBar.enabled) return null
-  return <div className="urgency">{pageContent.urgencyBar.text}, {localDate}</div>
+  return <div className="urgency">
+    {pageContent.urgencyBar.text},{' '}
+    <span className="date-long">{localDate.toLocaleDateString('pt-BR', { dateStyle: 'long' })}</span>
+    <span className="date-short">{localDate.toLocaleDateString('pt-BR')}</span>
+  </div>
 }
 
 type PriceData = (typeof pageContent.offers)['simple' | 'complete' | 'popup']
