@@ -27,12 +27,13 @@ export const pageContent = {
   },
   results: {
     title: 'Veja o que é possível criar com os 72 Projetos de Crochê',
-    items: Array.from({ length: 6 }, (_, index) => ({
-      src: '',
-      alt: `Placeholder: Projeto ${index + 1} 400×600`,
-      label: `Projeto ${index + 1} 400×600`,
-      ratio: '2:3' as const,
-    })),
+    items: [
+      { src: '/images/depoimento-bolsa.webp', label: 'Bolsa', alt: 'Ana mostra a bolsa verde de crochê e conta que alongou a alça para usá-la de lado.' },
+      { src: '/images/depoimento-tapete.webp', label: 'Tapete', alt: 'Cida mostra o tapete azul e creme na cozinha e conta que refez a última volta da borda.' },
+      { src: '/images/depoimento-blusa.webp', label: 'Blusa', alt: 'Bia mostra a blusa lilás e diz que as mangas ficaram como queria depois do ajuste.' },
+      { src: '/images/depoimento-chapeu.webp', label: 'Chapéu', alt: 'Rita mostra o chapéu com laço marrom que fez para a filha e agradece a ajuda com a medida.' },
+      { src: '/images/depoimento-vestido.webp', label: 'Vestido', alt: 'Lu mostra o vestido coral que terminou e conta que já o colocou na mala para a viagem.' },
+    ].map(item => ({ ...item, ratio: '2:3' as const })),
   },
   modulesSection: {
     title: 'Veja tudo o que você terá acesso assim que confirmar sua compra!',
