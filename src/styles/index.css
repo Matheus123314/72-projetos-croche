@@ -1,9 +1,20 @@
 @import "tailwindcss";
 
-/* Usa o Q com cauda diagonal apenas nos botões. */
-.button .initial-q::first-letter { font-family: Arial, sans-serif }
+/* Somente o Q maiúsculo usa a variante com cauda diagonal. */
+@font-face {
+  font-family: "Q diagonal";
+  src: local("Arial"), local("ArialMT"), local("Roboto Regular"), local("Roboto"), local("Liberation Sans"), local("DejaVu Sans");
+  font-weight: 400 500;
+  unicode-range: U+0051;
+}
+@font-face {
+  font-family: "Q diagonal";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"), local("DejaVu Sans Bold");
+  font-weight: 600 700;
+  unicode-range: U+0051;
+}
 
-:root { --background-overlay:rgba(0,0,0,.60); font-family:"Bricolage Grotesque",Arial,sans-serif; color:var(--text-body); background:var(--background-white); font-synthesis:none }
+:root { --background-overlay:rgba(0,0,0,.60); font-family:"Q diagonal","Bricolage Grotesque",Arial,sans-serif; color:var(--text-body); background:var(--background-white); font-synthesis:none }
 * { box-sizing:border-box } html { scroll-behavior:smooth } body { margin:0; min-width:0; overflow-x:hidden } button,a { font:inherit } button { cursor:pointer } img { display:block; width:100%; height:100%; object-fit:cover } h1,h2,h3,p { margin-top:0 } h1,h2,h3 { color:var(--text-title) } h1 { max-width:900px; margin:32px auto 16px; font-size:42px; line-height:1.2; font-weight:700; text-align:center } h2 { margin-bottom:40px; font-size:32px; line-height:1.4; font-weight:600; text-align:center } h3 { font-size:20px; line-height:1.4; font-weight:600 } p,li { font-size:16px; line-height:1.5 }.container { width:min(100%,1264px); margin-inline:auto; padding-inline:32px }.section { padding-block:96px }.section-muted { background:var(--background-section) }.narrow { max-width:840px }.kicker { margin-bottom:8px; color:var(--brand-primary); font-weight:700; text-align:center }.urgency { min-height:44px; padding:10px 24px; font-size:16px; line-height:24px; background:var(--background-dark); color:var(--text-on-dark); text-align:center; font-weight:600 }
 .hero { padding-block:64px 96px }.hero-inner { display:flex; flex-direction:column; align-items:center }.hero-media { width:min(100%,1040px); aspect-ratio:3/2 }.hero-media img { object-fit:contain }.lead { max-width:720px; margin-bottom:32px; font-size:18px; line-height:1.5; text-align:center }.hero-action { width:min(100%,320px) }.hero-action .button { display:flex; width:100% }.hero-action img { width:100%; height:auto; margin-top:12px; object-fit:contain }.placeholder { display:flex; width:100%; height:100%; min-height:180px; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:24px; border:1px solid var(--border-placeholder); background:var(--background-image-placeholder); color:var(--placeholder-text); text-align:center }.placeholder span { font-weight:700 }.placeholder small { opacity:.75 }
 .button { display:inline-flex; width:fit-content; max-width:100%; align-items:center; justify-content:center; padding:20px 40px; border:0; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.15); background:linear-gradient(110deg,var(--cta-dark),var(--cta-color),var(--cta-light),var(--cta-color)); background-size:220% 100%; color:var(--text-on-dark); font-size:20px; font-weight:700; line-height:1.2; text-align:center; text-decoration:none; transition:transform .2s,box-shadow .2s; animation:cta-glow 4s ease-in-out infinite }.button:hover { transform:scale(1.04); box-shadow:0 12px 32px rgba(0,0,0,.22) }.button:active { transform:scale(.98) }.button-secondary { border:2px solid var(--brand-primary); background:transparent; box-shadow:none; color:var(--brand-primary); animation:none }.button:focus-visible,button:focus-visible,a:focus-visible { outline:3px solid var(--brand-primary); outline-offset:3px } @keyframes cta-glow { 50% { background-position:100% 0 } }

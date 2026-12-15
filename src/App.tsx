@@ -12,10 +12,7 @@ const placeholder = (item: MediaItem, priority = false) => item.src ? (
 
 function Button({ children, onClick, href, kind = 'primary' }: { children: React.ReactNode; onClick?: () => void; href?: string; kind?: 'primary' | 'secondary' }) {
   const className = `button button-${kind}`
-  const label = typeof children === 'string' && children.startsWith('Q')
-    ? <span className="initial-q">{children}</span>
-    : children
-  return href ? <a className={className} href={href}>{label}</a> : <button className={className} type="button" onClick={onClick} disabled={!onClick}>{label}</button>
+  return href ? <a className={className} href={href}>{children}</a> : <button className={className} type="button" onClick={onClick} disabled={!onClick}>{children}</button>
 }
 
 function UrgencyBar() {
