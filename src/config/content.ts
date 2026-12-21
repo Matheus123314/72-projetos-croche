@@ -93,5 +93,4 @@ export const pageContent = {
     { question: 'Como vou receber os 72 projetos?', answer: 'O material é digital. Após a confirmação do pagamento, você receberá as instruções de acesso para consultar seus projetos.' },
     { question: 'Preciso pagar alguma mensalidade?', answer: 'Não! O pagamento é único e seu acesso ao material é vitalício, permitindo que você consulte os projetos sempre que desejar.' },
   ],
-  footer: { brand: 'Marcelo Black', copyright: '© 2026 Marcelo Black' },
 }
