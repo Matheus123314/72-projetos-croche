@@ -8,6 +8,7 @@ const green = '#347A4C'
 export const theme = {
   '--background-white': cream,
   '--background-section': linen,
+  '--background-results': '#FFFFFF',
   '--background-card': caramel,
   '--background-dark': coffee,
   '--background-image-placeholder': linen,
@@ -23,4 +24,7 @@ export const theme = {
   '--cta-dark': 'color-mix(in srgb, var(--cta-color) 85%, var(--background-dark))',
   '--cta-light': green,
   '--price-old': '#B91C1C',
+  '--offer-orange': '#B44500',
+  '--offer-orange-dark': '#873000',
+  '--offer-yellow': '#FFF176',
 }
