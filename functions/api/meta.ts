@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }: Context) {
     const response = await fetch(`https://graph.facebook.com/v25.0/${tracking.metaPixelId}/events`, {
       method: 'POST',
       body: new URLSearchParams({ access_token: token, data: JSON.stringify([event]) }),
-      redirect: 'error',
+      redirect: 'manual',
     })
     const result = await response.json().catch(() => null)
     if (response.ok && result?.events_received === 1) return respond(204)
@@ -43,6 +43,6 @@ export async function onRequestPost({ request, env }: Context) {
       .filter(Number.isSafeInteger).join('-')
     return new Response(null, { status: 502, headers: { 'X-Meta-Status': codes } })
   } catch {
-    return respond(502)
+    return respond(504)
   }
 }
