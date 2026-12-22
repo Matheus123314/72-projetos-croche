@@ -1,4 +1,4 @@
-import { tracking } from '../config/tracking'
+import { tracking, type metaEvents } from '../config/tracking'
 
 declare global {
   interface Window {
@@ -7,8 +7,24 @@ declare global {
   }
 }
 
+export function trackEvent(event: typeof metaEvents[number]) {
+  if (!tracking.metaPixelId || !window.fbq || !crypto.randomUUID) return
+  const id = crypto.randomUUID()
+  try {
+    window.fbq('track', event, {}, { eventID: id })
+  } catch {
+    // Uma falha do Pixel não deve interromper o checkout nem o envio ao servidor.
+  }
+  void fetch(tracking.metaEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, id }),
+    keepalive: true,
+  }).catch(() => {})
+}
+
 export function initializeTracking() {
-  if (!tracking.metaPixelId || window.fbq) return
+  if (import.meta.env.DEV || !tracking.metaPixelId || window.fbq) return
 
   type MetaPixel = NonNullable<Window['fbq']>
   const fbq: MetaPixel = function (...args: unknown[]) {
@@ -27,5 +43,6 @@ export function initializeTracking() {
   document.head.append(script)
 
   fbq('init', tracking.metaPixelId)
-  fbq('track', 'PageView')
+  trackEvent('PageView')
+  trackEvent('ViewContent')
 }

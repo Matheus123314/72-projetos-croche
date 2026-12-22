@@ -5,6 +5,7 @@ import { links } from './config/links'
 import { seo } from './config/seo'
 import { theme } from './config/theme'
 import { withAttributionParams } from './utils/attribution'
+import { trackEvent } from './utils/tracking'
 
 const placeholder = (item: MediaItem, priority = false) => item.src ? (
   <img src={item.src} alt={item.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} />
@@ -12,7 +13,7 @@ const placeholder = (item: MediaItem, priority = false) => item.src ? (
 
 function Button({ children, onClick, href, kind = 'primary' }: { children: React.ReactNode; onClick?: () => void; href?: string; kind?: 'primary' | 'secondary' }) {
   const className = `button button-${kind}`
-  return href ? <a className={className} href={href}>{children}</a> : <button className={className} type="button" onClick={onClick} disabled={!onClick}>{children}</button>
+  return href ? <a className={className} href={href} onClick={() => trackEvent('InitiateCheckout')}>{children}</a> : <button className={className} type="button" onClick={onClick} disabled={!onClick}>{children}</button>
 }
 
 function UrgencyBar() {
@@ -168,7 +169,13 @@ function UpgradeModal({ open, onClose }: { open: boolean; onClose: () => void })
       <span className="eyebrow">{pageContent.offers.popup.eyebrow}</span><p>{pageContent.offers.popup.message}</p><h2 id="modal-title">{pageContent.offers.popup.title}</h2>
       <FeatureList items={pageContent.offers.complete.items} /><Price data={pageContent.offers.popup} />
       <Button href={links.checkoutUpgrade ? withAttributionParams(links.checkoutUpgrade) : undefined}>{pageContent.offers.popup.ctaLabel}</Button>
-      <Button kind="secondary" onClick={() => { onClose(); if (links.checkoutSimple) window.location.href = withAttributionParams(links.checkoutSimple) }}>{pageContent.offers.popup.secondaryLabel}</Button>
+      <Button kind="secondary" onClick={() => {
+        onClose()
+        if (links.checkoutSimple) {
+          trackEvent('InitiateCheckout')
+          window.location.href = withAttributionParams(links.checkoutSimple)
+        }
+      }}>{pageContent.offers.popup.secondaryLabel}</Button>
     </div>
   </div>
 }
