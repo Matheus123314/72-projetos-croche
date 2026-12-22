@@ -13,7 +13,8 @@ export async function onRequestPost({ request, env }: Context) {
   if (!metaEvents.includes(input?.event) || typeof input.id !== 'string' ||
       !/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(input.id)) return respond(400)
 
-  if (!env.META_CAPI_TOKEN || !tracking.metaPixelId) return respond(503)
+  const token = env.META_CAPI_TOKEN?.trim().replace(/^Bearer\s+/i, '').replace(/\s/g, '')
+  if (!token || !tracking.metaPixelId) return respond(503)
   const cookie = (name: string) => headers.get('Cookie')?.split(';')
     .map(value => value.trim()).find(value => value.startsWith(name + '='))?.slice(name.length + 1, name.length + 501)
   const event = {
@@ -32,12 +33,15 @@ export async function onRequestPost({ request, env }: Context) {
   try {
     const response = await fetch(`https://graph.facebook.com/v25.0/${tracking.metaPixelId}/events`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.META_CAPI_TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ data: [event] }),
+      body: new URLSearchParams({ access_token: token, data: JSON.stringify([event]) }),
       redirect: 'error',
     })
-    const result = await response.json()
-    return respond(response.ok && result.events_received === 1 ? 204 : 502)
+    const result = await response.json().catch(() => null)
+    if (response.ok && result?.events_received === 1) return respond(204)
+    // Never return the upstream error message, which can include credentials.
+    const codes = [response.status, result?.error?.code, result?.error?.error_subcode]
+      .filter(Number.isSafeInteger).join('-')
+    return new Response(null, { status: 502, headers: { 'X-Meta-Status': codes } })
   } catch {
     return respond(502)
   }
