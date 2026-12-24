@@ -14,7 +14,7 @@ const projects = ['72 Projetos de Crochê', 'Modelos Atualizados para 2027', 'Ac
 export const pageContent = {
   urgencyBar: {
     enabled: true,
-    text: 'Disponível somente hoje',
+    text: 'Oferta especial de hoje —',
   },
   hero: {
     image: '/images/hero-croche.webp',

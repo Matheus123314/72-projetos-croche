@@ -34,9 +34,8 @@ function UrgencyBar() {
 
   if (!pageContent.urgencyBar.enabled) return null
   return <div className="urgency">
-    {pageContent.urgencyBar.text},{' '}
-    <span className="date-long">{localDate.toLocaleDateString('pt-BR', { dateStyle: 'long' })}</span>
-    <span className="date-short">{localDate.toLocaleDateString('pt-BR')}</span>
+    {pageContent.urgencyBar.text}{' '}
+    {localDate.toLocaleDateString('pt-BR', { dateStyle: 'long' })}
   </div>
 }
 
