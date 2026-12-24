@@ -6,4 +6,5 @@ export const tracking = {
   tiktokPixelId: '',
 }
 
-export const metaEvents = ['PageView', 'ViewContent', 'InitiateCheckout'] as const
+// A Cakto registra o início do checkout ao abrir cada oferta.
+export const metaEvents = ['PageView', 'ViewContent'] as const

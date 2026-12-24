@@ -7,7 +7,7 @@ declare global {
   }
 }
 
-export function trackEvent(event: typeof metaEvents[number]) {
+function trackEvent(event: typeof metaEvents[number]) {
   if (!tracking.metaPixelId || !window.fbq || !crypto.randomUUID) return
   const id = crypto.randomUUID()
   try {
